@@ -9,7 +9,7 @@
     "dev": "next dev",
     "lint": "tsc --noEmit",
     "build": "prisma generate && next build",
-    "start": "prisma migrate deploy && next start",
+    "start": "if [ -n \"${MIGRATION_DATABASE_URL:-}\" ]; then DATABASE_URL=\"$MIGRATION_DATABASE_URL\" prisma migrate deploy; else prisma migrate deploy; fi && next start",
     "db:create": "npm run db:deploy && prisma generate",
     "db:migrate": "prisma migrate dev && prisma generate",
     "db:deploy": "prisma migrate deploy"
